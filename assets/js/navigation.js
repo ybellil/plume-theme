@@ -6,8 +6,8 @@
     // =====================
     // Mobile menu toggle
     // =====================
-    var toggle = document.querySelector( '.plume-menu-toggle' );
-    var nav = document.querySelector( '.plume-nav' );
+    var toggle = document.getElementById( 'plume-menu-toggle' );
+    var nav = document.getElementById( 'plume-nav' );
 
     if ( toggle && nav ) {
         toggle.addEventListener( 'click', function() {
@@ -20,6 +20,31 @@
             if ( ! nav.contains( e.target ) && ! toggle.contains( e.target ) ) {
                 nav.classList.remove( 'active' );
                 toggle.setAttribute( 'aria-expanded', 'false' );
+            }
+        } );
+    }
+
+    // =====================
+    // Header shadow on scroll
+    // =====================
+    var header = document.getElementById( 'plume-header' );
+    if ( header ) {
+        window.addEventListener( 'scroll', function() {
+            header.classList.toggle( 'scrolled', window.scrollY > 10 );
+        } );
+    }
+
+    // =====================
+    // Search toggle
+    // =====================
+    var searchToggle = document.getElementById( 'plume-search-toggle' );
+    var searchBar = document.getElementById( 'plume-search-bar' );
+    if ( searchToggle && searchBar ) {
+        searchToggle.addEventListener( 'click', function() {
+            searchBar.classList.toggle( 'active' );
+            if ( searchBar.classList.contains( 'active' ) ) {
+                var input = searchBar.querySelector( 'input[type="search"]' );
+                if ( input ) input.focus();
             }
         } );
     }

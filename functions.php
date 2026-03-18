@@ -4,7 +4,7 @@
  */
 
 if ( ! defined( 'PLUME_VERSION' ) ) {
-    define( 'PLUME_VERSION', '1.2.0' );
+    define( 'PLUME_VERSION', '1.2.1' );
 }
 
 /**
